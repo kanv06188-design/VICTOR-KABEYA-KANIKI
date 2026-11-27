@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNEL – Facturation 2026</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1a1d23;--mu:#6b7280;--ac:#0b5fff;--bd:#e3e6ec;--ok:#0a7a45;--rd:#d92d20;--wn:#fdecea;--wt:#9b1c1c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1b1e26;--tx:#eef0f4;--mu:#9aa1ae;--ac:#2f6df0;--bd:#2a2e39;--ok:#1f9d5c;--rd:#e5483c;--wn:#3a1c1a;--wt:#ffb4ab;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141a;--card:#1b1e26;--tx:#eef0f4;--mu:#9aa1ae;--ac:#2f6df0;--bd:#2a2e39;--ok:#1f9d5c;--rd:#e5483c;--wn:#3a1c1a;--wt:#ffb4ab;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:24px;margin:0}.nom{font-size:16px;font-weight:700;margin:2px 0 16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hb{display:flex;gap:8px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:700px){.k{grid-template-columns:1fr 1fr}}
+.k .c{margin:0}.kv{font-size:26px;font-weight:700;margin-top:4px}
+.lb{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.b{color:#fff;background:var(--ac);border:0;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.b.ok{background:var(--ok)}.b.d{background:var(--rd)}.b.s{background:var(--mu)}
+.gear{border-radius:999px;padding:10px 16px;font-size:15px;position:relative}
+.bd2{position:absolute;top:-6px;right:-4px;background:var(--rd);color:#fff;border-radius:999px;font-size:11px;padding:2px 6px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px;font-family:inherit}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:600px){.r{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}.tot b{font-size:28px;color:var(--ok)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}tr.t td{font-weight:700}td input{width:100px;text-align:right}
+tr.cl{cursor:pointer}tr.sl td{background:rgba(11,95,255,.1)}.al{color:var(--rd);font-weight:700}.oka{color:var(--ok);font-weight:700}
+.bn{display:none;background:var(--wn);color:var(--wt);border:1px solid var(--rd);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;overflow:auto;padding:16px}
+.pn{max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tb .b{background:var(--bd);color:var(--tx)}.tb .b.on{background:var(--ac);color:#fff}
+.pp{display:none}.pp.on{display:block}.pp label{display:block;margin:10px 0 4px}
+.ck{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}.ck input{width:auto}
+.lg{max-height:170px;overflow:auto;margin-top:8px;font-size:13px}.lg div{padding:6px 0;border-bottom:1px solid var(--bd)}.lg small{color:var(--mu);display:block}
+.ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:30}
+svg text{fill:var(--mu);font-size:11px}svg rect{fill:var(--ac)}
+.tri{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-bottom:14px}.tri .c{margin:0}
+@media(max-width:900px){.tri{grid-template-columns:1fr}}
+.ib{max-height:190px;overflow:auto;margin:8px 0;font-size:13px}.ib div{padding:7px 0;border-bottom:1px solid var(--bd)}.ib small{color:var(--mu);display:block}
+.nw{font-weight:700}.nw:before{content:"Nouveau · ";color:var(--rd)}.st{font-size:12px;color:var(--mu);margin:6px 0}
+.mt{display:flex;gap:6px;margin:8px 0}.mt .b{background:var(--bd);color:var(--tx);padding:7px 10px}.mt .b.on{background:var(--ac);color:#fff}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd"><div><h1>SNEL – Facturation 2026</h1><div class="nom">Kanyiki Kabeya Victor</div></div>
+<div class="hb"><button class="b s gear" id="ob">🔔<span class="bd2" id="bg">0</span></button><button class="b gear" id="og">⚙ Paramètres</button></div></div>
+<div class="bn" id="bn"></div>
+<div class="k">
+<div class="c"><div class="lb">Clients</div><div class="kv" id="k1">0</div></div>
+<div class="c"><div class="lb">Consommation 2026</div><div class="kv" id="k2">0</div></div>
+<div class="c"><div class="lb">Montant 2026 (CDF)</div><div class="kv" id="k3">0</div></div>
+<div class="c"><div class="lb">Alertes</div><div class="kv" id="k4">0</div></div>
+</div>
+<div class="tri">
+<div class="c"><div class="lb">Synthèse mensuelle – montant, tous clients (CDF)</div><svg id="ch" viewBox="0 0 720 220" width="100%"></svg></div>
+<div class="c" id="nc"><div class="lb">🔔 Notifications du client</div>
+<label class="lb">Client</label><select id="ns"></select>
+<div class="ib" id="ib"></div>
+<label class="lb">Envoyer un message au client</label><textarea id="nm" rows="3"></textarea>
+<div style="margin-top:8px"><button class="b" id="envoi">Envoyer au client</button></div>
+<div class="st" id="st">Mode local</div></div>
+<div class="c"><div class="lb">Clients : ajouter, modifier, supprimer</div>
+<div class="mt" id="gt"><button class="b on" data-t="aj">Ajouter</button><button class="b" data-t="md">Modifier</button><button class="b" data-t="sp">Supprimer</button></div>
+<div class="pp on" id="p_aj"><label class="lb">Nom du client</label><input id="an" placeholder="Ex. Client 004 – Ngaliema"><label class="lb">Consommation de base (kWh / mois)</label><input id="ab" type="number" min="0" value="250"><br><br><button class="b ok" id="ajout">+ Ajouter</button></div>
+<div class="pp" id="p_md"><label class="lb">Client</label><select id="ms"></select><label class="lb">Nom</label><input id="mn"><label class="lb">Consommation de base (kWh / mois)</label><input id="mb" type="number" min="0"><br><br><button class="b" id="modif">Enregistrer</button> <button class="b s" id="rz">Réinitialiser kWh</button></div>
+<div class="pp" id="p_sp"><label class="lb">Client à supprimer</label><select id="ds"></select><br><br><button class="b d" id="supp">Supprimer</button></div>
+</div>
+</div>
+<div class="c"><div class="lb">Clients (cliquer pour choisir)</div><div style="overflow-x:auto"><table id="ct"></table></div></div>
+<div class="c">
+  <div class="lb">Facture</div>
+  <div class="r"><div><label class="lb">Client</label><select id="cl"></select></div><div><label class="lb">Mois (2026)</label><select id="mo"></select></div></div>
+  <div class="row"><span>Index (ancien → nouveau)</span><span id="fi">–</span></div>
+  <div class="row"><span>Consommation</span><span id="fk">0 kWh</span></div>
+  <div class="tot"><span class="lb">Montant consommé</span><b id="fm">0 CDF</b></div>
+</div>
+<div class="c"><div class="lb">Détail mensuel 2026 – kWh modifiables</div><div style="overflow-x:auto"><table id="tb"></table></div></div>
+</div>
+<div class="ov" id="ov"><div class="pn">
+<div class="hd"><h2 style="margin:0">⚙ Paramètres</h2><button class="b s" id="fm2">Fermer</button></div>
+<div class="pp on" id="p_gn" style="margin-top:12px"><label class="lb">Tarif (CDF / kWh)</label><input id="tf" type="number" min="0" value="150"><label class="lb">Seuil d’alerte (CDF par mois)</label><input id="sl" type="number" min="0" value="50000">
+<label class="ck"><input type="checkbox" id="sa" checked> Alertes de dépassement</label><label class="ck"><input type="checkbox" id="sn" checked> Notifications automatiques au client (création, modification)</label></div>
+</div></div>
+<div class="ts" id="ts"></div>
+<script>
+var MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+var AB=["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+var clients=[{id:0,nom:"Client 001 – Kinshasa",base:185,ov:{}},{id:1,nom:"Client 002 – Gombe",base:260,ov:{}},{id:2,nom:"Client 003 – Limete",base:340,ov:{}}];
+var nid=3,sel=0,nots=[],R=[],nl=0,mk="",armed=false;
+var $=function(i){return document.getElementById(i)};
+try{R=JSON.parse(localStorage.getItem("snel_r")||"[]")}catch(e){R=[]}
+function saveR(){try{localStorage.setItem("snel_r",JSON.stringify(R))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function fmt(x){return Math.round(x).toLocaleString("fr-FR")}
+function get(id){return clients.filter(function(c){return c.id==id})[0]}
+function kwh(c,m){return c.ov[m]!=null?c.ov[m]:c.base+(((m+12)*37+c.id*53)%60)}
+function idx(c,m){var s=1000+c.id*500,t;for(t=0;t<12;t++)s+=c.base+((t*37+c.id*53)%60);for(t=0;t<m;t++)s+=kwh(c,t);return s}
+function tf(){return +$("tf").value||0}
+function toast(t){var e=$("ts");e.textContent=t;e.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(function(){e.style.display="none"},2800)}
+function save(){try{localStorage.setItem("snel_kkv",JSON.stringify({c:clients,n:nid,t:nots,l:nl,s:{tf:$("tf").value,sl:$("sl").value,sa:$("sa").checked,sn:$("sn").checked}}))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem("snel_kkv")||"null");if(!d)return;clients=d.c;nid=d.n;nots=d.t||[];nl=d.l||0;$("tf").value=d.s.tf;$("sl").value=d.s.sl;$("sa").checked=d.s.sa;$("sn").checked=d.s.sn}catch(e){}}
+function put(c){save();rend()}
+function send(c,msg,force){
+  if(!force&&!$("sn").checked)return;
+  var n={cid:String(c.id),nom:c.nom,msg:msg,ts:new Date().toISOString()};
+  n.id="l"+(nl++);nots.unshift(n);save();renderN();toast("Notification enregistrée pour "+c.nom)
+}
+function renderN(){
+  var l=nots.filter(function(n){return n.cid==String(sel)}),u=l.filter(function(n){return R.indexOf(n.id)<0}).length;
+  $("bg").textContent=u;
+  $("ib").innerHTML=l.map(function(n){var nw=R.indexOf(n.id)<0;
+    return "<div"+(nw?" class='nw' data-r='"+esc(n.id)+"' style='cursor:pointer'":"")+">"+esc(n.msg)+"<small>"+new Date(n.ts).toLocaleString("fr-FR")+(nw?" · cliquer pour marquer comme lu":"")+"</small></div>"}).join("")||"<div>Aucune notification pour ce client.</div>";
+  $("st").textContent="Enregistré localement sur cet appareil. Rien n’est envoyé en ligne.";
+}
+function opts(){return clients.map(function(c){return "<option value='"+c.id+"'>"+esc(c.nom)+"</option>"}).join("")}
+function rend(){
+  if(!get(sel))sel=clients.length?clients[0].id:null;
+  ["cl","ms","ds","ns"].forEach(function(i){$(i).innerHTML=opts();if(sel!=null)$(i).value=sel});
+  var T=tf(),sl=+$("sl").value||0,tk=0,al=0,mt=[],names=[];
+  for(var m=0;m<12;m++)mt.push(0);
+  var rows="<tr><th>Client</th><th>kWh 2026</th><th>Montant (CDF)</th><th>Statut</th></tr>";
+  clients.forEach(function(c){var k=0,n=0;for(var m=0;m<12;m++){var v=kwh(c,m);k+=v;mt[m]+=v*T;if($("sa").checked&&v*T>sl)n++}
+    tk+=k;al+=n;if(n)names.push(c.nom+" ("+n+" mois)");
+    rows+="<tr class='cl"+(c.id==sel?" sl":"")+"' data-s='"+c.id+"'><td>"+esc(c.nom)+"</td><td>"+fmt(k)+"</td><td>"+fmt(k*T)+"</td><td>"+(n?"<span class='al'>⚠ "+n+" alerte(s)</span>":"<span class='oka'>OK</span>")+"</td></tr>"});
+  $("ct").innerHTML=rows;
+  $("k1").textContent=clients.length;$("k2").textContent=fmt(tk)+" kWh";$("k3").textContent=fmt(tk*T);$("k4").textContent=al;
+  var b=$("bn");b.style.display=al?"block":"none";b.textContent=al?"⚠ Alerte : montant mensuel supérieur à "+fmt(sl)+" CDF – "+names.join(", "):"";
+  var mx=Math.max.apply(null,mt.concat([1])),s="";
+  mt.forEach(function(v,m){var h=Math.round(v/mx*150),x=14+m*58;
+    s+="<rect x='"+x+"' y='"+(180-h)+"' width='40' height='"+h+"' rx='4'><title>"+MOIS[m]+" : "+fmt(v)+" CDF</title></rect><text x='"+(x+20)+"' y='"+(174-h)+"' text-anchor='middle'>"+Math.round(v/1000)+"k</text><text x='"+(x+20)+"' y='200' text-anchor='middle'>"+AB[m]+"</text>"});
+  $("ch").innerHTML=s;
+  fillMod();calc();renderN();
+}
+function calc(){
+  var c=get($("cl").value),m=+$("mo").value;
+  if(!c){$("fi").textContent="–";$("fk").textContent="0 kWh";$("fm").textContent="0 CDF";$("tb").innerHTML="";$("nm").value="";return}
+  sel=c.id;var k=kwh(c,m),a=idx(c,m),T=tf();
+  $("fi").textContent=fmt(a)+" → "+fmt(a+k);$("fk").textContent=fmt(k)+" kWh";$("fm").textContent=fmt(k*T)+" CDF";
+  var h="<tr><th>Mois</th><th>Consommation (kWh)</th><th>Montant (CDF)</th></tr>",tot=0;
+  for(var i=0;i<12;i++){var v=kwh(c,i);tot+=v*T;h+="<tr><td>"+MOIS[i]+"</td><td><input class='kw' type='number' min='0' data-m='"+i+"' value='"+v+"'></td><td>"+fmt(v*T)+"</td></tr>"}
+  $("tb").innerHTML=h+"<tr class='t'><td>Total 2026</td><td></td><td>"+fmt(tot)+"</td></tr>";
+  var key=c.id+"-"+m+"-"+T;if(key!=mk){mk=key;$("nm").value="SNEL – Facture "+MOIS[m]+" 2026 pour "+c.nom+" : "+fmt(k)+" kWh consommés, montant à payer "+fmt(k*T)+" CDF."}
+}
+function fillMod(){var c=get($("ms").value);$("mn").value=c?c.nom:"";$("mb").value=c?c.base:""}
+function gtab(t){["aj","md","sp"].forEach(function(x){$("p_"+x).className="pp"+(x==t?" on":"")});
+  Array.prototype.forEach.call($("gt").children,function(b){b.className="b"+(b.getAttribute("data-t")==t?" on":"")});armed=false;$("supp").textContent="Supprimer"}
+var armed=false;
+$("og").onclick=function(){$("ov").style.display="block"};$("fm2").onclick=function(){$("ov").style.display="none"};
+$("ob").onclick=function(){$("nc").scrollIntoView({behavior:"smooth"})};
+$("gt").onclick=function(e){var t=e.target.getAttribute("data-t");if(t)gtab(t)};
+$("ajout").onclick=function(){var v=$("an").value.trim()||("Client "+String(clients.length+1).padStart(3,"0"));
+  var c={id:nid,nom:v,base:+$("ab").value||200,ov:{}};nid++;sel=c.id;$("an").value="";
+  clients.push(c);put(c);rend();toast("Client ajouté : "+v);send(c,"Bienvenue chez SNEL : votre compte client « "+v+" » a été créé.")};
+$("modif").onclick=function(){var c=get($("ms").value);if(!c)return;c.nom=$("mn").value.trim()||c.nom;c.base=+$("mb").value||c.base;c.ov={};sel=c.id;
+  put(c);rend();toast("Client modifié : "+c.nom);send(c,"Votre compte SNEL a été mis à jour.")};
+$("rz").onclick=function(){var c=get($("ms").value);if(c){c.ov={};put(c);rend();toast("Consommations réinitialisées : "+c.nom)}};
+$("supp").onclick=function(){var c=get($("ds").value);if(!c)return;
+  if(!armed){armed=true;$("supp").textContent="Confirmer la suppression de "+c.nom;return}
+  armed=false;$("supp").textContent="Supprimer";
+  clients=clients.filter(function(x){return x.id!=c.id});save();rend();toast("Client supprimé : "+c.nom)};
+$("ds").onchange=function(){armed=false;$("supp").textContent="Supprimer"};
+$("ms").onchange=fillMod;
+$("ns").onchange=function(){sel=+$("ns").value;rend()};
+$("envoi").onclick=function(){var c=get($("ns").value);if(c&&$("nm").value.trim())send(c,$("nm").value.trim(),true)};
+$("ib").onclick=function(e){var r=e.target.closest("[data-r]");if(r){R.push(r.getAttribute("data-r"));saveR();renderN()}};
+$("ct").onclick=function(e){var r=e.target.closest("tr");var s=r&&r.getAttribute("data-s");if(s!=null){sel=+s;rend()}};
+$("tb").addEventListener("change",function(e){var m=e.target.getAttribute("data-m");if(m==null)return;var c=get($("cl").value),v=+e.target.value;c.ov[m]=v>=0?v:0;put(c);rend()});
+$("cl").onchange=function(){sel=+$("cl").value;rend()};$("mo").onchange=calc;
+["tf","sl"].forEach(function(i){$(i).oninput=function(){save();rend()}});$("sa").onchange=$("sn").onchange=function(){save();rend()};
+$("mo").innerHTML=MOIS.map(function(m,j){return "<option value='"+j+"'>"+m+"</option>"}).join("");
+load();rend();
+</script>
+</body>
+</html>
