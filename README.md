@@ -1,21 +1,43 @@
 # KAN.C
 
-import pandas as pd
+# Kaniki Kabeya Victor
 
-AUTEUR, TARIF, SEUIL = "Kanyiki Kabeya Victor", 150, 50000      # CDF/kWh ; CDF/mois
-MOIS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août",
-        "Septembre","Octobre","Novembre","Décembre"]
-BASE = {"Client 001 – Kinshasa": 185, "Client 002 – Gombe": 260, "Client 003 – Limete": 340}
+**Data Scientist** · Je transforme des données brutes en décisions claires et actionnables.
 
-lignes = [(c, m+1, MOIS[m], b + (((12+m)*37 + i*53) % 60))
-          for i, (c, b) in enumerate(BASE.items()) for m in range(12)]
-df = pd.DataFrame(lignes, columns=["Client", "N° mois", "Mois", "Consommation (kWh)"])
-df["Montant (CDF)"] = df["Consommation (kWh)"] * TARIF
-df["Alerte"] = df["Montant (CDF)"].gt(SEUIL).map({True: "Seuil dépassé", False: ""})
+ À propos
 
-synthese = df.groupby(["N° mois", "Mois"], as_index=False)["Montant (CDF)"].sum()
-print(AUTEUR, "| clients :", df["Client"].nunique(), "| total 2026 :", f"{synthese['Montant (CDF)'].sum():,.0f} CDF")
+Data scientist passionné par [ton domaine de prédilection]. Je pars toujours d'un problème concret, j'explore les données, puis je construis des modèles qui produisent un impact mesurable.
 
-with pd.ExcelWriter("Kanyiki_Kabeya_Victor_SNEL_pandas_2026.xlsx") as w:
-    df.to_excel(w, sheet_name="Facturation", index=False)
-    synthese.to_excel(w, sheet_name="Synthèse mensuelle", index=False)
+Ce que je fais :** [analyse exploratoire · modélisation prédictive · visualisation · …]
+
+ Projets phares
+
+ 1. [Nom du projet](https://github.com/ton-pseudo/nom-projet)
+- **Problème :** [une phrase]
+- **Approche :** [méthodes ou modèles utilisés]
+- **Résultat :** [chiffre clé, ex. +15 % de précision]
+- **Stack :** `Python` `Pandas` `Scikit-learn`
+
+ 2. [Nom du projet](https://github.com/ton-pseudo/nom-projet-2)
+Problème :** [une phrase]
+- **Approche :** [méthodes ou modèles utilisés]
+- **Résultat :** [chiffre clé]
+- **Stack :** [technologies]
+
+3. [Nom du projet](https://github.com/ton-pseudo/nom-projet-3)
+- **Problème :** [une phrase]
+- **Approche :** [méthodes ou modèles utilisés]
+- **Résultat :** [chiffre clé]
+- **Stack :** [technologies]
+
+Stack technique
+
+- Langages :** Python, SQL, …
+- Data & ML :** …
+- isualisation :** …
+  Outils :** Git, Docker, …
+
+ Me contacter
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/ton-profil)
+[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:ton@email.com)
